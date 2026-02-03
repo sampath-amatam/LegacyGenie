@@ -1,0 +1,46 @@
+{
+  "name": "legacygenie",
+  "version": "1.0.0",
+  "description": "MCP Server for AI-powered mainframe operations via Zowe",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "lint": "eslint src --ext .ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "mcp",
+    "mainframe",
+    "zowe",
+    "ai",
+    "claude",
+    "z/os"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "@zowe/imperative": "^8.0.0",
+    "@zowe/zos-files-for-zowe-sdk": "^8.0.0",
+    "@zowe/zos-jobs-for-zowe-sdk": "^8.0.0",
+    "@zowe/core-for-zowe-sdk": "^8.0.0",
+    "zod": "^3.24.0",
+    "dotenv": "^16.4.0",
+    "winston": "^3.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "tsx": "^4.19.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

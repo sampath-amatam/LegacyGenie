@@ -1,0 +1,51 @@
+server:
+  port: 4700
+
+spring:
+  application:
+    name: legacygenie-backend
+
+legacygenie:
+  # AI Provider Configuration (customers choose their preferred AI)
+  ai:
+    provider: claude  # claude | openai | gemini | azure | bedrock
+
+    claude:
+      api-key: YOUR_CLAUDE_API_KEY_HERE
+      model: claude-sonnet-4-20250514
+      base-url: https://api.anthropic.com
+
+    openai:
+      api-key: YOUR_OPENAI_API_KEY_HERE
+      model: gpt-4-turbo
+      base-url: https://api.openai.com
+
+    gemini:
+      api-key: YOUR_GEMINI_API_KEY_HERE
+      model: gemini-pro
+
+    azure:
+      endpoint: YOUR_AZURE_ENDPOINT
+      api-key: YOUR_AZURE_API_KEY
+      deployment: gpt-4
+
+    bedrock:
+      region: us-east-1
+      model-id: anthropic.claude-3-sonnet-20240229-v1:0
+
+  # MCP Server Configuration
+  mcp:
+    server-url: http://localhost:4600
+    timeout-seconds: 60
+
+  # Session Configuration
+  session:
+    timeout-minutes: 30
+
+# CORS Configuration
+cors:
+  allowed-origins: http://localhost:4500
+
+logging:
+  level:
+    com.legacygenie: DEBUG

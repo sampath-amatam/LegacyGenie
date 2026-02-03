@@ -1,0 +1,34 @@
+<div class="h-screen flex bg-navy-900">
+  <!-- Sidebar -->
+  <app-sidebar></app-sidebar>
+
+  <!-- Main Chat Area -->
+  <div class="flex-1 flex flex-col">
+    <!-- Header -->
+    <header class="h-16 border-b border-navy-700 flex items-center px-6">
+      <div class="flex items-center space-x-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent-blue to-accent-cyan flex items-center justify-center">
+          <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-white font-semibold">New Chat</h1>
+          <p class="text-xs text-gray-500">Ask anything about your mainframe</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Messages Area -->
+    <div class="flex-1 overflow-hidden">
+      <app-message-list [messages]="chatService.messages()"></app-message-list>
+    </div>
+
+    <!-- Input Area -->
+    <app-message-input
+      [isLoading]="chatService.isLoading()"
+      (sendMessage)="onSendMessage($event)"
+    ></app-message-input>
+  </div>
+</div>

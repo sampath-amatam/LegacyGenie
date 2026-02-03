@@ -1,0 +1,73 @@
+<div #scrollContainer class="h-full overflow-y-auto px-6 py-4">
+  @if (messages.length === 0) {
+    <!-- Empty State -->
+    <div class="h-full flex flex-col items-center justify-center text-center">
+      <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-accent-blue/20 to-accent-cyan/20 flex items-center justify-center mb-4">
+        <svg class="w-8 h-8 text-accent-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <h2 class="text-xl font-semibold text-white mb-2">Welcome to LegacyGenie</h2>
+      <p class="text-gray-400 max-w-md mb-8">
+        I can help you with mainframe operations like listing datasets, submitting jobs, viewing output, and more.
+      </p>
+
+      <!-- Suggestions -->
+      <div class="grid grid-cols-2 gap-3 max-w-lg">
+        <div class="card-dark text-left cursor-pointer hover:border-accent-blue/50 transition-colors">
+          <p class="text-sm text-white font-medium">List my datasets</p>
+          <p class="text-xs text-gray-500 mt-1">View all datasets with your prefix</p>
+        </div>
+        <div class="card-dark text-left cursor-pointer hover:border-accent-blue/50 transition-colors">
+          <p class="text-sm text-white font-medium">Show running jobs</p>
+          <p class="text-xs text-gray-500 mt-1">Check status of active jobs</p>
+        </div>
+        <div class="card-dark text-left cursor-pointer hover:border-accent-blue/50 transition-colors">
+          <p class="text-sm text-white font-medium">Read a dataset</p>
+          <p class="text-xs text-gray-500 mt-1">View contents of a specific dataset</p>
+        </div>
+        <div class="card-dark text-left cursor-pointer hover:border-accent-blue/50 transition-colors">
+          <p class="text-sm text-white font-medium">Submit a job</p>
+          <p class="text-xs text-gray-500 mt-1">Execute JCL from a dataset</p>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <!-- Message List -->
+    <div class="space-y-6 max-w-4xl mx-auto">
+      @for (message of messages; track message.id) {
+        <div class="animate-fade-in" [class]="message.role === 'user' ? 'flex justify-end' : ''">
+          <div [class]="message.role === 'user'
+            ? 'bg-accent-blue text-white rounded-2xl rounded-tr-md px-4 py-3 max-w-[80%]'
+            : 'bg-navy-800 text-white rounded-2xl rounded-tl-md px-4 py-3 max-w-[80%] border border-navy-700'">
+
+            @if (message.isLoading) {
+              <!-- Loading indicator -->
+              <div class="typing-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+            } @else {
+              <!-- Message content -->
+              <div class="whitespace-pre-wrap">{{ message.content }}</div>
+
+              <!-- Tool calls -->
+              @if (message.toolCalls && message.toolCalls.length > 0) {
+                <div class="mt-3 pt-3 border-t border-navy-600">
+                  <p class="text-xs text-gray-400 mb-2">Tools used:</p>
+                  @for (tool of message.toolCalls; track tool.tool) {
+                    <div class="text-xs bg-navy-700 rounded-lg px-3 py-2 mb-2">
+                      <span class="text-accent-cyan font-mono">{{ tool.tool }}</span>
+                    </div>
+                  }
+                </div>
+              }
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>
